@@ -10,6 +10,19 @@ android {
         version = release(36)
     }
 
+
+    flavorDimensions += "plan"
+    productFlavors {
+        create("paid") {
+            dimension = "plan"
+            buildConfigField(type = "boolean", name = "PAID", value = "true")
+        }
+        create("free") {
+            dimension = "plan"
+            buildConfigField(type = "boolean", name = "PAID", value = "false")
+        }
+    }
+
     defaultConfig {
         applicationId = "com.example.gradle_basics"
         minSdk = 24
@@ -38,6 +51,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
