@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "gradle-basics"
 include(":app")
- 
+include(":core")
+include(":model")
