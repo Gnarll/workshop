@@ -15,6 +15,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.core.NetworkRepository
+import com.example.model.DogInfo
 import kotlinx.coroutines.runBlocking
 
 @Composable
@@ -31,18 +32,22 @@ fun Feature1Screen(repository: NetworkRepository) {
                 .fillMaxSize()
         ) {
 
+
             Text(text = "Feature1")
             Button(onClick = {
-                val dogInfo = runBlocking {
+                val dogInfo: DogInfo = runBlocking {
                     try {
-                        repository.getDogsInfo().body().toString()
+                        repository.getDogsInfo().body() ?: DogInfo(
+                            message = "stub",
+                            status = "stub"
+                        )
                     } catch (e: Exception) {
                         println(e)
-                        "Error"
+                        DogInfo(message = "Error", status = "Error")
                     }
                 }
 
-                text = dogInfo
+                text = "info: $dogInfo"
             }) {
                 Text(text = "get data")
             }

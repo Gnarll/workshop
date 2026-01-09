@@ -14,6 +14,6 @@ kotlin {
 
 dependencies {
     api(project(":model"))
-    api(libs.retrofit)
-    api(libs.retrofit.gson)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
 }

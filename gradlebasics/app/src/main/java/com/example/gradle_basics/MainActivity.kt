@@ -18,6 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.core.networkRepository
 import com.example.feature1.Feature1Screen
+import com.example.feature2.Feature2Screen
 import com.example.gradle_basics.ui.theme.GradlebasicsTheme
 
 class MainActivity : ComponentActivity() {
@@ -56,12 +57,12 @@ class MainActivity : ComponentActivity() {
                     }
 
                     composable("feature1") {
-                        Feature1Screen(repository = networkRepository())
+                        Feature1Screen(repository = networkRepository)
                     }
 
                     if (BuildConfig.PAID) {
                         composable("feature2") {
-
+                            Feature2Screen(repository = networkRepository)
                         }
                     }
 
