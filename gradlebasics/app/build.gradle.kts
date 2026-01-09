@@ -56,8 +56,8 @@ android {
 }
 
 dependencies {
-    implementation(project(":feature1"))
-    implementation(project(":feature2"))
+    implementation(projects.feature1)
+    implementation(projects.feature2)
 
     implementation(libs.bundles.compose.libs)
 

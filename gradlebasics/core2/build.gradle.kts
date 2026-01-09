@@ -13,7 +13,7 @@ kotlin {
 }
 
 dependencies {
-    api(project(":model"))
+    api(projects.model)
     api(libs.retrofit)
     api(libs.retrofit.gson)
 }
