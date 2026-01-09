@@ -41,7 +41,7 @@ android {
 }
 
 dependencies {
-    api(project(":core2"))
+    api(project(":core"))
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
     implementation(libs.androidx.core.ktx)
