@@ -23,3 +23,4 @@ rootProject.name = "gradle-basics"
 include(":app")
 include(":core")
 include(":model")
+include(":feature1")

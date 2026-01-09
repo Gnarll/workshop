@@ -17,7 +17,7 @@ class NetworkRepository(private val service: DogApiService) {
 
 fun networkRepository() = NetworkRepository(
     Retrofit.Builder()
-        .baseUrl("https://dog.ceo")
+        .baseUrl("https://dog.ceo/")
         .addConverterFactory(
             GsonConverterFactory.create()
         )
