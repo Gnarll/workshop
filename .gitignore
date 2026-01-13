@@ -2,6 +2,7 @@
 */.gitignore
 .DS_Store
 
+**.env
 # built application files
 *.apk
 *.ap_
