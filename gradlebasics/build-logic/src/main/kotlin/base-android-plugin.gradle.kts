@@ -1,7 +1,7 @@
 import com.android.build.api.dsl.LibraryExtension
 import com.android.build.gradle.internal.dsl.BaseAppModuleExtension
 import org.gradle.accessors.dm.LibrariesForLibs
-import org.jetbrains.kotlin.gradle.dsl.KotlinJvmOptions
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("com.android.library")
@@ -36,8 +36,14 @@ configure<LibraryExtension> {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlinOptions {
-        jvmTarget = "11"
+
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+
+        }
+
+        jvmToolchain(11)
     }
 }
 
@@ -56,5 +62,3 @@ internal val Project.android: BaseAppModuleExtension
         (this as ExtensionAware).extensions.getByName("android") as BaseAppModuleExtension
 
 
-private fun LibraryExtension.kotlinOptions(configure: Action<KotlinJvmOptions>): Unit =
-    (this as ExtensionAware).extensions.configure("kotlinOptions", configure)
