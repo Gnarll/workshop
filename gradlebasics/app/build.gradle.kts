@@ -4,6 +4,12 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+    id("tg-plugin")
+}
+
+tg {
+    token.set(env.TG_TOKEN.value)
+    chatId.set(env.TG_CHAT_ID.value)
 }
 
 android {

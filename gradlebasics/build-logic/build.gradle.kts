@@ -2,6 +2,12 @@ plugins {
     `kotlin-dsl`
 }
 
+gradlePlugin {
+    plugins.register("tgPlugin") {
+        id = "tg-plugin"
+        implementationClass = "com.example.gradle_basics.plugins.TgPlugin"
+    }
+}
 
 dependencies {
     implementation(libs.agp)
