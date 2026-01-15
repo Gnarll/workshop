@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Daggerok"
 include(":app")
- 
+include(":daggerokprocessor")
