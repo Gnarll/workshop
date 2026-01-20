@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.flowOn
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
+import javax.inject.Inject
 import kotlin.random.Random
 
 
@@ -27,7 +28,8 @@ private const val MOCK_NETWORK_DELAY = 500L // 500ms delay to simulate network
  * A mock implementation of UserRepository that stores data locally.
  * Uses coroutines and flows for asynchronous operations.
  */
-object MockUserRepository : UserRepository {
+// TODO make it singleton
+class MockUserRepository @Inject constructor(private val context: Context) : UserRepository {
 
   private val TAG = "MockUserRepository"
 
@@ -116,7 +118,7 @@ object MockUserRepository : UserRepository {
    * Login with username and password
    * @return Flow that emits the user on success or throws an exception on failure
    */
-  override suspend fun login(context: Context, username: String, password: String): Flow<User> = flow {
+  override suspend fun login(username: String, password: String): Flow<User> = flow {
     delay(MOCK_NETWORK_DELAY)
 
     if (credentials.containsKey(username) && credentials[username] == password) {
@@ -189,7 +191,7 @@ object MockUserRepository : UserRepository {
    * Get the authentication token
    * @return The auth token or null if not logged in
    */
-  override fun getAuthToken(context: Context): String? {
+  override fun getAuthToken(): String? {
     if (authToken != null) {
       return authToken
     }
@@ -203,7 +205,7 @@ object MockUserRepository : UserRepository {
    * Get the current user's ID
    * @return The user ID or null if not logged in
    */
-  override fun getUserId(context: Context): String? {
+  override fun getUserId(): String? {
     val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     return sharedPreferences.getString(KEY_USER_ID, null)
   }
@@ -211,7 +213,7 @@ object MockUserRepository : UserRepository {
   /**
    * Logout the current user
    */
-  override suspend fun logout(context: Context) {
+  override suspend fun logout() {
     val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)
     sharedPreferences.edit().clear().apply()
     currentUser = null

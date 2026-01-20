@@ -1,38 +1,49 @@
 package com.yandex.mobile_school.example
 
 import android.app.Application
-import com.yandex.mobile_school.example.data.repository.MockUserRepository
+import android.content.Context
 import com.yandex.mobile_school.example.data.repository.SettingsRepositoryImpl
-import com.yandex.mobile_school.example.data.repository.UserRepository
+import com.yandex.mobile_school.example.di.AppComponent
+import com.yandex.mobile_school.example.di.DaggerAppComponent
 
 class YandexMobileSchoolApplication : Application() {
 
-    private val useMockRepositories = true
+  private val useMockRepositories = true
 
-    override fun onCreate() {
-        super.onCreate()
+  lateinit var appComponent: AppComponent
 
-        if (useMockRepositories) {
-            // Initialize mock data
-            MockUserRepository.loadAllUsersFromPrefs(this)
-        }
-    }
+  override fun onCreate() {
+    super.onCreate()
+    appComponent = DaggerAppComponent.factory().create(this)
 
-    override fun onTerminate() {
-        super.onTerminate()
+//    if (useMockRepositories) {
+//      // Initialize mock data
+//      MockUserRepository.loadAllUsersFromPrefs(this)
+//    }
+  }
 
-        // Save mock data when the app is terminated
-        if (useMockRepositories) {
-            MockUserRepository.saveAllUsersToPrefs(this)
-        }
-    }
+  override fun onTerminate() {
+    super.onTerminate()
 
-    companion object {
+    // Save mock data when the app is terminated
+//    if (useMockRepositories) {
+//      MockUserRepository.saveAllUsersToPrefs(this)
+//    }
+  }
 
-        fun getUserRepository(): UserRepository {
-            return MockUserRepository
-        }
+  companion object {
 
-        fun getSettingsRepository() = SettingsRepositoryImpl.getInstance()
-    }
+//    fun getUserRepository(): UserRepository {
+//      return MockUserRepository
+//    }
+
+    fun getSettingsRepository() = SettingsRepositoryImpl.getInstance()
+  }
 }
+
+
+val Context.appComponent: AppComponent
+  get() = when (this) {
+    is YandexMobileSchoolApplication -> this.appComponent
+    else -> (this.applicationContext as YandexMobileSchoolApplication).appComponent
+  }
