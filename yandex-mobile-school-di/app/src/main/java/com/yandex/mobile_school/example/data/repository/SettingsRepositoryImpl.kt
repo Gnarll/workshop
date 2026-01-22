@@ -1,8 +1,9 @@
 package com.yandex.mobile_school.example.data.repository
 
 import android.content.Context
+import javax.inject.Inject
 
-class SettingsRepositoryImpl private constructor() : SettingsRepository {
+class SettingsRepositoryImpl @Inject constructor() : SettingsRepository {
 
   override fun setDarkMode(context: Context, enabled: Boolean) {
     val sharedPreferences = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE)

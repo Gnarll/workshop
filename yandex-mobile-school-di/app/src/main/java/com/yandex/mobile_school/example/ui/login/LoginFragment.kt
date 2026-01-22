@@ -16,7 +16,6 @@ import com.yandex.mobile_school.example.appComponent
 import com.yandex.mobile_school.example.databinding.FragmentLoginBinding
 import com.yandex.mobile_school.example.ui.util.viewBinding
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 class LoginFragment : Fragment() {
 
@@ -31,18 +30,11 @@ class LoginFragment : Fragment() {
     return inflater.inflate(R.layout.fragment_login, container, false)
   }
 
-  @Inject
-  lateinit var viewModelFactory: ViewModelProvider.Factory
-
 
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
 
 
-    viewModel = ViewModelProvider(
-      owner = this,
-      factory = viewModelFactory
-    )[LoginViewModel::class.java]
 
     setupListeners()
     observeViewModel()
@@ -51,7 +43,12 @@ class LoginFragment : Fragment() {
   override fun onAttach(context: Context) {
     super.onAttach(context)
 
-    requireContext().appComponent.inject(this)
+    val appComponent = context.appComponent
+
+    viewModel = ViewModelProvider(
+      owner = this,
+      factory = appComponent.provideViewModelFactory()
+    )[LoginViewModel::class.java]
   }
 
   private fun setupListeners() {

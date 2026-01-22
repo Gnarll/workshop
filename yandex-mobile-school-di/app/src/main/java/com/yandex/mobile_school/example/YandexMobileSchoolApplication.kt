@@ -2,7 +2,6 @@ package com.yandex.mobile_school.example
 
 import android.app.Application
 import android.content.Context
-import com.yandex.mobile_school.example.data.repository.SettingsRepositoryImpl
 import com.yandex.mobile_school.example.di.AppComponent
 import com.yandex.mobile_school.example.di.DaggerAppComponent
 
@@ -17,11 +16,6 @@ class YandexMobileSchoolApplication : Application() {
 
   }
 
-
-  companion object {
-
-    fun getSettingsRepository() = SettingsRepositoryImpl.getInstance()
-  }
 }
 
 

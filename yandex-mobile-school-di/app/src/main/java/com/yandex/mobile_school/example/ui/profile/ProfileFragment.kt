@@ -18,16 +18,20 @@ import com.yandex.mobile_school.example.databinding.FragmentProfileBinding
 import com.yandex.mobile_school.example.ui.compose.ComposeSettingsActivity
 import com.yandex.mobile_school.example.ui.util.viewBinding
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 class ProfileFragment : Fragment() {
 
-  @Inject
-  lateinit var viewModelFactory: ViewModelProvider.Factory
 
   override fun onAttach(context: Context) {
     super.onAttach(context)
-    context.appComponent.inject(this)
+
+    val appComponent = context.appComponent
+
+    viewModel =
+      ViewModelProvider(
+        owner = this,
+        factory = appComponent.provideViewModelFactory()
+      )[ProfileViewModel::class.java]
   }
 
   private val binding by viewBinding(FragmentProfileBinding::bind)
@@ -45,8 +49,6 @@ class ProfileFragment : Fragment() {
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
 
-    viewModel =
-      ViewModelProvider(owner = this, factory = viewModelFactory)[ProfileViewModel::class.java]
 
     setupListeners()
     observeViewModel()

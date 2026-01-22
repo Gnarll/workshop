@@ -6,9 +6,6 @@ import com.yandex.mobile_school.example.di.modules.RepositoryModule
 import com.yandex.mobile_school.example.di.modules.RetrofitClientModule
 import com.yandex.mobile_school.example.di.modules.TestingModule
 import com.yandex.mobile_school.example.di.modules.ViewModelModule
-import com.yandex.mobile_school.example.ui.login.LoginFragment
-import com.yandex.mobile_school.example.ui.profile.ProfileDetailsFragment
-import com.yandex.mobile_school.example.ui.profile.ProfileFragment
 import dagger.BindsInstance
 import dagger.Component
 import javax.inject.Singleton
@@ -21,9 +18,6 @@ import javax.inject.Singleton
 interface AppComponent {
 
   fun provideViewModelFactory(): ViewModelProvider.Factory
-  fun inject(loginFragment: LoginFragment)
-  fun inject(profileFragment: ProfileFragment)
-  fun inject(profileFragment: ProfileDetailsFragment)
 
   @Component.Factory
   interface Factory {

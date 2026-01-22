@@ -15,14 +15,10 @@ import com.yandex.mobile_school.example.data.model.User
 import com.yandex.mobile_school.example.databinding.FragmentProfileDetailsBinding
 import com.yandex.mobile_school.example.ui.util.viewBinding
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 class ProfileDetailsFragment : Fragment() {
 
   private val binding by viewBinding(FragmentProfileDetailsBinding::bind)
-
-  @Inject
-  lateinit var viewModelFactory: ViewModelProvider.Factory
 
   private lateinit var viewModel: ProfileDetailsViewModel
 
@@ -36,14 +32,19 @@ class ProfileDetailsFragment : Fragment() {
 
   override fun onAttach(context: Context) {
     super.onAttach(context)
-    context.appComponent.inject(this)
+
+    val appComponent = context.appComponent
+
+    viewModel =
+      ViewModelProvider(
+        this,
+        factory = appComponent.provideViewModelFactory()
+      )[ProfileDetailsViewModel::class.java]
   }
 
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
 
-    viewModel =
-      ViewModelProvider(this, factory = viewModelFactory)[ProfileDetailsViewModel::class.java]
     observeViewModel()
   }
 
