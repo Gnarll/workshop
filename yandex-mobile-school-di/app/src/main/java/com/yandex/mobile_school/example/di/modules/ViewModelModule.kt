@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.yandex.mobile_school.example.di.DaggerViewModelFactory
 import com.yandex.mobile_school.example.di.annotations.ViewModelKey
 import com.yandex.mobile_school.example.ui.login.LoginViewModel
+import com.yandex.mobile_school.example.ui.profile.ProfileDetailsViewModel
 import com.yandex.mobile_school.example.ui.profile.ProfileViewModel
 import dagger.Binds
 import dagger.Module
@@ -21,6 +22,11 @@ interface ViewModelModule {
   @IntoMap
   @ViewModelKey(ProfileViewModel::class)
   fun bindProfileViewModel(profileViewModel: ProfileViewModel): ViewModel
+
+  @Binds
+  @IntoMap
+  @ViewModelKey(ProfileDetailsViewModel::class)
+  fun bindProfileDetailsViewModel(profileViewModel: ProfileDetailsViewModel): ViewModel
 
   @Binds
   fun bindDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory
