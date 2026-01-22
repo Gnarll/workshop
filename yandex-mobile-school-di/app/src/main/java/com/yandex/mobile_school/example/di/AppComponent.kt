@@ -1,14 +1,25 @@
 package com.yandex.mobile_school.example.di
 
 import android.content.Context
+import com.yandex.mobile_school.example.di.modules.RepositoryModule
+import com.yandex.mobile_school.example.di.modules.RetrofitClientModule
+import com.yandex.mobile_school.example.di.modules.TestingModule
+import com.yandex.mobile_school.example.di.modules.ViewModelModule
 import com.yandex.mobile_school.example.ui.login.LoginFragment
+import com.yandex.mobile_school.example.ui.profile.ProfileFragment
 import dagger.BindsInstance
 import dagger.Component
+import javax.inject.Singleton
 
-@Component(modules = [RepositoryModule::class, ViewModelModule::class])
+@Singleton
+@Component(
+  modules = [RepositoryModule::class, ViewModelModule::class,
+    RetrofitClientModule::class, TestingModule::class]
+)
 interface AppComponent {
 
   fun inject(loginFragment: LoginFragment)
+  fun inject(profileFragment: ProfileFragment)
 
   @Component.Factory
   interface Factory {

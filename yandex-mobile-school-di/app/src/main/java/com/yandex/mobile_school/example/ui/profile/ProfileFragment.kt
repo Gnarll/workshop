@@ -1,5 +1,6 @@
 package com.yandex.mobile_school.example.ui.profile
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,15 +12,26 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.yandex.mobile_school.example.R
+import com.yandex.mobile_school.example.appComponent
 import com.yandex.mobile_school.example.data.model.User
 import com.yandex.mobile_school.example.databinding.FragmentProfileBinding
 import com.yandex.mobile_school.example.ui.compose.ComposeSettingsActivity
 import com.yandex.mobile_school.example.ui.util.viewBinding
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 class ProfileFragment : Fragment() {
 
+  @Inject
+  lateinit var viewModelFactory: ViewModelProvider.Factory
+
+  override fun onAttach(context: Context) {
+    super.onAttach(context)
+    context.appComponent.inject(this)
+  }
+
   private val binding by viewBinding(FragmentProfileBinding::bind)
+
   private lateinit var viewModel: ProfileViewModel
 
   override fun onCreateView(
@@ -33,7 +45,8 @@ class ProfileFragment : Fragment() {
   override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
     super.onViewCreated(view, savedInstanceState)
 
-    viewModel = ViewModelProvider(this)[ProfileViewModel::class.java]
+    viewModel =
+      ViewModelProvider(owner = this, factory = viewModelFactory)[ProfileViewModel::class.java]
 
     setupListeners()
     observeViewModel()

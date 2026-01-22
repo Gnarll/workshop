@@ -2,7 +2,7 @@ package com.yandex.mobile_school.example.data.repository
 
 import android.content.Context
 import android.util.Log
-import com.yandex.mobile_school.example.data.api.RetrofitClient
+import com.yandex.mobile_school.example.data.api.ApiService
 import com.yandex.mobile_school.example.data.model.LoginRequest
 import com.yandex.mobile_school.example.data.model.User
 import kotlinx.coroutines.Dispatchers
@@ -11,9 +11,11 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import javax.inject.Inject
 
-class UserRepositoryImpl @Inject constructor(private val context: Context) : UserRepository {
+class UserRepositoryImpl @Inject constructor(
+  private val context: Context,
+  private val apiService: ApiService
+) : UserRepository {
 
-  private val apiService = RetrofitClient.apiService
 
   private var currentUser: User? = null
   private var authToken: String? = null

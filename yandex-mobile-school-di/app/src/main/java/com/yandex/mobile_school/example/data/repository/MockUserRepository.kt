@@ -12,6 +12,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 import javax.inject.Inject
+import javax.inject.Singleton
 import kotlin.random.Random
 
 
@@ -28,7 +29,7 @@ private const val MOCK_NETWORK_DELAY = 500L // 500ms delay to simulate network
  * A mock implementation of UserRepository that stores data locally.
  * Uses coroutines and flows for asynchronous operations.
  */
-// TODO make it singleton
+@Singleton
 class MockUserRepository @Inject constructor(private val context: Context) : UserRepository {
 
   private val TAG = "MockUserRepository"
@@ -50,7 +51,7 @@ class MockUserRepository @Inject constructor(private val context: Context) : Use
     // Initialize with some mock users
     addMockUser(
       "ivan",
-      "password123",
+      "123456",
       "john@example.com",
       "John",
       "Doe",

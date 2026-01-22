@@ -8,7 +8,6 @@ import com.yandex.mobile_school.example.di.DaggerAppComponent
 
 class YandexMobileSchoolApplication : Application() {
 
-  private val useMockRepositories = true
 
   lateinit var appComponent: AppComponent
 
@@ -16,26 +15,10 @@ class YandexMobileSchoolApplication : Application() {
     super.onCreate()
     appComponent = DaggerAppComponent.factory().create(this)
 
-//    if (useMockRepositories) {
-//      // Initialize mock data
-//      MockUserRepository.loadAllUsersFromPrefs(this)
-//    }
   }
 
-  override fun onTerminate() {
-    super.onTerminate()
-
-    // Save mock data when the app is terminated
-//    if (useMockRepositories) {
-//      MockUserRepository.saveAllUsersToPrefs(this)
-//    }
-  }
 
   companion object {
-
-//    fun getUserRepository(): UserRepository {
-//      return MockUserRepository
-//    }
 
     fun getSettingsRepository() = SettingsRepositoryImpl.getInstance()
   }
