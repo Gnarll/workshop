@@ -8,12 +8,15 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
+import com.example.core.CoreModule
 import com.example.settings_feature.di.SettingsComponent
 import com.example.settings_feature.di.SettingsComponentProvider
 import com.example.settings_feature.ui.ComposeSettingsScreen
 import com.example.settings_feature.ui.LocalViewModelFactory
 import javax.inject.Inject
+import javax.inject.Provider
 
 /**
  * Activity that hosts the Compose Settings screen.
@@ -21,16 +24,23 @@ import javax.inject.Inject
  */
 
 class ComposeSettingsActivity : ComponentActivity() {
+  @Inject
+  lateinit var localCreators: Map<Class<out ViewModel>,
+      @JvmSuppressWildcards Provider<ViewModel>>
 
   lateinit var activityComponent: SettingsComponent
     private set
 
-  @Inject
+
   lateinit var viewModelFactory: ViewModelProvider.Factory
+
 
   override fun onCreate(savedInstanceState: Bundle?) {
     activityComponent = (application as SettingsComponentProvider).provideSettingsComponent()
       .apply { inject(this@ComposeSettingsActivity) }
+
+    viewModelFactory = CoreModule.provideViewModelFactory(localCreators)
+
     super.onCreate(savedInstanceState)
 
 
