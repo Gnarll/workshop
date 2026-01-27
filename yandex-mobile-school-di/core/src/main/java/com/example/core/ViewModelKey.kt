@@ -1,4 +1,4 @@
-package com.yandex.mobile_school.example.di.annotations
+package com.example.core
 
 import androidx.lifecycle.ViewModel
 import dagger.MapKey

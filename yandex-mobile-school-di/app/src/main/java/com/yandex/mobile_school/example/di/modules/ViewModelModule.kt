@@ -1,10 +1,7 @@
 package com.yandex.mobile_school.example.di.modules
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import com.yandex.mobile_school.example.di.DaggerViewModelFactory
-import com.yandex.mobile_school.example.di.annotations.ViewModelKey
-import com.yandex.mobile_school.example.ui.compose.ComposeSettingsViewModel
+import com.example.core.ViewModelKey
 import com.yandex.mobile_school.example.ui.login.LoginViewModel
 import com.yandex.mobile_school.example.ui.profile.ProfileDetailsViewModel
 import com.yandex.mobile_school.example.ui.profile.ProfileViewModel
@@ -28,12 +25,5 @@ interface ViewModelModule {
   @IntoMap
   @ViewModelKey(ProfileDetailsViewModel::class)
   fun bindProfileDetailsViewModel(profileViewModel: ProfileDetailsViewModel): ViewModel
-  
-  @Binds
-  @IntoMap
-  @ViewModelKey(ComposeSettingsViewModel::class)
-  fun bindComposeSettingsViewModel(profileViewModel: ComposeSettingsViewModel): ViewModel
-
-  @Binds
-  fun bindDaggerViewModelFactory(daggerViewModelFactory: DaggerViewModelFactory): ViewModelProvider.Factory
+ 
 }

@@ -7,12 +7,14 @@ import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import javax.inject.Singleton
 
 @Module
 object RetrofitClientModule {
   private const val BASE_URL = "https://api.example.com/"
 
   @Provides
+  @Singleton
   fun provideRetrofit(): Retrofit {
     val loggingInterceptor = HttpLoggingInterceptor().apply {
       level = HttpLoggingInterceptor.Level.BODY
@@ -30,5 +32,6 @@ object RetrofitClientModule {
   }
 
   @Provides
+  @Singleton
   fun provideApiService(retrofit: Retrofit): ApiService = retrofit.create(ApiService::class.java)
 }

@@ -1,4 +1,4 @@
-package com.yandex.mobile_school.example.ui.compose
+package com.example.settings_feature.ui
 
 import androidx.compose.runtime.compositionLocalOf
 import androidx.lifecycle.ViewModelProvider

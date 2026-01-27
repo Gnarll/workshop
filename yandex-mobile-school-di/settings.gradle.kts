@@ -21,4 +21,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "yandex-mobile-school-di"
 include(":app")
- 
+include(":core")
+include(":settings-feature")

@@ -1,9 +1,10 @@
-package com.yandex.mobile_school.example.ui.compose
+package com.example.settings_feature.ui
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.yandex.mobile_school.example.data.repository.SettingsRepository
+import com.example.settings_feature.di.SettingsActivityScope
+import com.example.settings_feature.repository.SettingsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -13,6 +14,8 @@ import javax.inject.Inject
  * ViewModel for the Compose Settings screen.
  * Uses StateFlow for reactive state management.
  */
+
+@SettingsActivityScope
 class ComposeSettingsViewModel @Inject constructor(
   private val context: Context,
   private val settingsRepository: SettingsRepository
@@ -42,35 +45,35 @@ class ComposeSettingsViewModel @Inject constructor(
   }
 
   private fun loadSettings() {
-    _darkModeEnabled.value = settingsRepository.isDarkModeEnabled(context)
-    _notificationsEnabled.value = settingsRepository.areNotificationsEnabled(context)
-    _language.value = settingsRepository.getLanguage(context)
+    _darkModeEnabled.value = settingsRepository.isDarkModeEnabled()
+    _notificationsEnabled.value = settingsRepository.areNotificationsEnabled()
+    _language.value = settingsRepository.getLanguage()
   }
 
   fun setDarkMode(enabled: Boolean) {
     viewModelScope.launch {
-      settingsRepository.setDarkMode(context, enabled)
+      settingsRepository.setDarkMode(enabled)
       _darkModeEnabled.value = enabled
     }
   }
 
   fun setNotificationsEnabled(enabled: Boolean) {
     viewModelScope.launch {
-      settingsRepository.setNotificationsEnabled(context, enabled)
+      settingsRepository.setNotificationsEnabled(enabled)
       _notificationsEnabled.value = enabled
     }
   }
 
   fun setLanguage(languageCode: String) {
     viewModelScope.launch {
-      settingsRepository.setLanguage(context, languageCode)
+      settingsRepository.setLanguage(languageCode)
       _language.value = languageCode
     }
   }
 
   fun resetAllSettings() {
     viewModelScope.launch {
-      settingsRepository.resetAllSettings(context)
+      settingsRepository.resetAllSettings()
       loadSettings()
     }
   }

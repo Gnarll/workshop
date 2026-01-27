@@ -11,11 +11,11 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.example.settings_feature.ComposeSettingsActivity
 import com.yandex.mobile_school.example.R
 import com.yandex.mobile_school.example.appComponent
 import com.yandex.mobile_school.example.data.model.User
 import com.yandex.mobile_school.example.databinding.FragmentProfileBinding
-import com.yandex.mobile_school.example.ui.compose.ComposeSettingsActivity
 import com.yandex.mobile_school.example.ui.util.viewBinding
 import kotlinx.coroutines.launch
 

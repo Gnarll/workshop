@@ -1,4 +1,4 @@
-package com.yandex.mobile_school.example.ui.compose
+package com.example.settings_feature.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
