@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "android-views"
 include(":app")
- 
+include(":p0041basicviews")
