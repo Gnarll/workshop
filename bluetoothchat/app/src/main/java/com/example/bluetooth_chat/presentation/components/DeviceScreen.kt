@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bluetooth_chat.domain.chat.BluetoothDevice
+import com.example.bluetooth_chat.domain.chat.BluetoothDeviceDomain
 import com.example.bluetooth_chat.presentation.BluetoothUiState
 
 @Composable
@@ -24,6 +25,8 @@ fun DeviceScreen(
     state: BluetoothUiState,
     onStartScan: () -> Unit,
     onStopScan: () -> Unit,
+    onStartServer: () -> Unit,
+    onDeviceClick: (BluetoothDeviceDomain) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Column(
@@ -33,7 +36,7 @@ fun DeviceScreen(
         BluetoothDeviceList(
             pairedDevices = state.pairedDevices,
             scannedDevices = state.scannedDevices,
-            onClick = {},
+            onClick = onDeviceClick,
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
@@ -48,6 +51,9 @@ fun DeviceScreen(
             Button(onClick = onStopScan) {
                 Text(text = "Stop scan")
             }
+            Button(onClick = onStartServer) {
+                Text(text = "Start server")
+            }
         }
     }
 }
@@ -56,7 +62,7 @@ fun DeviceScreen(
 fun BluetoothDeviceList(
     pairedDevices: List<BluetoothDevice>,
     scannedDevices: List<BluetoothDevice>,
-    onClick: (BluetoothDevice) -> Unit,
+    onClick: (BluetoothDeviceDomain) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(
@@ -72,7 +78,7 @@ fun BluetoothDeviceList(
         }
         items(pairedDevices) { device ->
             Text(
-                text = device.name ?: "(No name)",
+                text = (device.name ?: "(No name)") + " ${device.address}",
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onClick(device) }
@@ -90,7 +96,7 @@ fun BluetoothDeviceList(
         }
         items(scannedDevices) { device ->
             Text(
-                text = device.name ?: "(No name)",
+                text = (device.name ?: "(No name)") + " ${device.address}",
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onClick(device) }

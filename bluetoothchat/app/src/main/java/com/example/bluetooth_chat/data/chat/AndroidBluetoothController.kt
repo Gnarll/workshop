@@ -148,11 +148,7 @@ class AndroidBluetoothController(
             currentClientSocket = bluetoothDevice
                 ?.createRfcommSocketToServiceRecord(UUID.fromString(SERVICE_UUID))
             stopDiscovery()
-
-            if (bluetoothAdapter?.bondedDevices?.contains(bluetoothDevice) == false) {
-
-            }
-
+ 
             currentClientSocket?.let { socket ->
                 try {
                     socket.connect()

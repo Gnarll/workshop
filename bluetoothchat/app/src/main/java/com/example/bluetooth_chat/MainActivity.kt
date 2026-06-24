@@ -7,15 +7,23 @@ import android.content.Intent
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.bluetooth_chat.presentation.BluetoothViewModel
@@ -77,15 +85,51 @@ class MainActivity : ComponentActivity() {
             BluetoothchatTheme() {
                 val viewModel = hiltViewModel<BluetoothViewModel>()
                 val state by viewModel.state.collectAsState()
+
+                LaunchedEffect(state.errorMessage) {
+                    state.errorMessage?.let {
+                        Toast.makeText(
+                            this@MainActivity,
+                            state.errorMessage,
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+
+                LaunchedEffect(state.isConnected) {
+                    Toast.makeText(
+                        this@MainActivity,
+                        if (state.isConnected) "You're connected" else "You're disconnected",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+
                 Surface(
-                    color = MaterialTheme.colorScheme.background
+                    color = MaterialTheme.colorScheme.background,
+                    modifier = Modifier.safeDrawingPadding()
                 ) {
-                    DeviceScreen(
-                        state = state,
-                        onStartScan = viewModel::startScan,
-                        onStopScan = viewModel::stopScan,
-                        modifier = Modifier.safeDrawingPadding()
-                    )
+                    when {
+                        state.isConnecting -> {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center,
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                CircularProgressIndicator()
+                                Text(text = "Connecting...")
+                            }
+                        }
+
+                        else -> {
+                            DeviceScreen(
+                                state = state,
+                                onStartScan = viewModel::startScan,
+                                onStopScan = viewModel::stopScan,
+                                onStartServer = viewModel::waitForIncomingConnections,
+                                onDeviceClick = viewModel::connectToDevice,
+                            )
+                        }
+                    }
                 }
             }
         }
