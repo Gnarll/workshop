@@ -13,6 +13,7 @@ import android.content.pm.PackageManager
 import android.os.Build
 import com.example.bluetooth_chat.domain.chat.BluetoothController
 import com.example.bluetooth_chat.domain.chat.BluetoothDeviceDomain
+import com.example.bluetooth_chat.domain.chat.BluetoothMessage
 import com.example.bluetooth_chat.domain.chat.ConnectionResult
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -23,8 +24,10 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -38,6 +41,8 @@ class AndroidBluetoothController(
 
     private var currentServerSocket: BluetoothServerSocket? = null
     private var currentClientSocket: BluetoothSocket? = null
+
+    private var bluetoothDataTransferService: BluetoothDataTransferService? = null
 
     private val bluetoothManager by lazy {
         context.getSystemService(BluetoothManager::class.java)
@@ -130,6 +135,13 @@ class AndroidBluetoothController(
                 emit(ConnectionResult.ConnectionEstablished)
                 currentClientSocket?.let {
                     currentServerSocket?.close()
+
+                    val service = BluetoothDataTransferService(it)
+                    bluetoothDataTransferService = service
+
+                    emitAll(service.listenForIncomingMessages().map { message ->
+                        ConnectionResult.TransferSucceeded(message)
+                    })
                 }
             }
         }.onCompletion {
@@ -154,6 +166,14 @@ class AndroidBluetoothController(
                 try {
                     socket.connect()
                     emit(ConnectionResult.ConnectionEstablished)
+
+                    BluetoothDataTransferService(socket).also {
+                        bluetoothDataTransferService = it
+                        emitAll(
+                            it.listenForIncomingMessages()
+                                .map { message -> ConnectionResult.TransferSucceeded(message) }
+                        )
+                    }
                 } catch (e: IOException) {
                     socket.close()
                     currentClientSocket = null
@@ -163,6 +183,27 @@ class AndroidBluetoothController(
         }.onCompletion {
             closeConnection()
         }.flowOn(Dispatchers.IO)
+    }
+
+    override suspend fun tryToSendMessage(text: String): BluetoothMessage? {
+        if (!hasPermission(Manifest.permission.BLUETOOTH_CONNECT)) {
+            return null
+        }
+
+        if (bluetoothDataTransferService == null) {
+            return null
+        }
+
+        val message =
+            BluetoothMessage(
+                text = text,
+                senderName = bluetoothAdapter?.name ?: "Unknown name",
+                isFromLocalUser = true
+            )
+
+        bluetoothDataTransferService!!.sendMessage(message.toByteArray())
+
+        return message
     }
 
     override fun closeConnection() {

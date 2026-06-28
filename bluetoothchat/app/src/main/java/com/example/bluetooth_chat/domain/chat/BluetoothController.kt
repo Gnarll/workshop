@@ -17,6 +17,7 @@ interface BluetoothController {
 
     fun connectToDevice(device: BluetoothDeviceDomain): Flow<ConnectionResult>
 
+    suspend fun tryToSendMessage(text: String): BluetoothMessage?
     fun closeConnection()
 
     fun release()

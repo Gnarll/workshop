@@ -27,6 +27,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.example.bluetooth_chat.presentation.BluetoothViewModel
+import com.example.bluetooth_chat.presentation.components.ChatScreen
 import com.example.bluetooth_chat.presentation.components.DeviceScreen
 import com.example.bluetooth_chat.ui.theme.BluetoothchatTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -120,6 +121,15 @@ class MainActivity : ComponentActivity() {
                                 CircularProgressIndicator()
                                 Text(text = "Connecting...")
                             }
+                        }
+
+                        state.isConnected -> {
+                            ChatScreen(
+                                state = state,
+                                onDisconnect = viewModel::disconnectFromDevice,
+                                onSendMessage = viewModel::sendMessage
+
+                            )
                         }
 
                         else -> {
