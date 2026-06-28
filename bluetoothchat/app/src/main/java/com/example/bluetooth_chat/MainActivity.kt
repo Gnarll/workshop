@@ -97,11 +97,13 @@ class MainActivity : ComponentActivity() {
                 }
 
                 LaunchedEffect(state.isConnected) {
-                    Toast.makeText(
-                        this@MainActivity,
-                        if (state.isConnected) "You're connected" else "You're disconnected",
-                        Toast.LENGTH_LONG
-                    ).show()
+                    if (state.isConnected) {
+                        Toast.makeText(
+                            this@MainActivity,
+                            "You're connected",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
                 }
 
                 Surface(

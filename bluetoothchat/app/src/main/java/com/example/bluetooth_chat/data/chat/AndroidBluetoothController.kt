@@ -10,6 +10,7 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.os.Build
 import com.example.bluetooth_chat.domain.chat.BluetoothController
 import com.example.bluetooth_chat.domain.chat.BluetoothDeviceDomain
 import com.example.bluetooth_chat.domain.chat.ConnectionResult
@@ -146,9 +147,9 @@ class AndroidBluetoothController(
                 ?.getRemoteDevice(device.address)
 
             currentClientSocket = bluetoothDevice
-                ?.createRfcommSocketToServiceRecord(UUID.fromString(SERVICE_UUID))
+                ?.createInsecureRfcommSocketToServiceRecord(UUID.fromString(SERVICE_UUID))
             stopDiscovery()
- 
+
             currentClientSocket?.let { socket ->
                 try {
                     socket.connect()
@@ -199,6 +200,9 @@ class AndroidBluetoothController(
     }
 
     private fun hasPermission(permission: String): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            return true
+        }
         return context.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
     }
 
