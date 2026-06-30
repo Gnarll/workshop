@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.ble_device.di.AppServiceLocator
 import com.example.ble_device.presentation.permissions.SystemBroadcastReceiver
@@ -42,7 +43,8 @@ class MainActivity : ComponentActivity() {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .padding(innerPadding)
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
                     ) {
                         SystemBroadcastReceiver(BluetoothAdapter.ACTION_STATE_CHANGED) { intent ->
                             val action = intent?.action ?: return@SystemBroadcastReceiver
@@ -50,6 +52,7 @@ class MainActivity : ComponentActivity() {
                                 showBluetoothDialog()
                             }
                         }
+                        WatchStatsScreen()
                     }
                 }
             }
@@ -60,7 +63,12 @@ class MainActivity : ComponentActivity() {
     private fun showBluetoothDialog() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             if (checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
-                bluetoothPermissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+                bluetoothPermissionLauncher.launch(
+                    arrayOf(
+                        Manifest.permission.BLUETOOTH_CONNECT,
+                        Manifest.permission.BLUETOOTH_SCAN
+                    )
+                )
                 return
             }
         }
@@ -76,11 +84,9 @@ class MainActivity : ComponentActivity() {
 
     private val bluetoothPermissionLauncher =
         registerForActivityResult(
-            ActivityResultContracts.RequestPermission()
-        ) { granted ->
-            if (granted) {
-                showBluetoothDialog()
-            }
+            ActivityResultContracts.RequestMultiplePermissions()
+        ) {
+            showBluetoothDialog()
         }
 
     private val startBluetoothForResultLauncher =

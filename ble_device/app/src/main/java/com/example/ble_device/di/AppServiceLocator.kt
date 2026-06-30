@@ -4,12 +4,14 @@ import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.companion.CompanionDeviceManager
 import android.content.Context
+import com.example.ble_device.data.WatchDataReceiveManagerImpl
+import com.example.ble_device.domain.WatchDataReceiveManager
 
 object AppServiceLocator {
     private lateinit var applicationContext: Context
 
-    fun init(context: Context) {
-        applicationContext = context.applicationContext
+    fun init(appContext: Context) {
+        applicationContext = appContext.applicationContext
     }
 
     private val deviceManager: CompanionDeviceManager
@@ -22,6 +24,15 @@ object AppServiceLocator {
         bluetoothManager.adapter
     }
 
+    private val watchDataReceiveManager: WatchDataReceiveManager by lazy {
+        WatchDataReceiveManagerImpl(
+            bluetoothAdapter = bluetoothAdapter,
+            context = applicationContext
+        )
+    }
+
     fun provideDeviceManager(): CompanionDeviceManager = deviceManager
     fun provideBluetoothAdapter(): BluetoothAdapter = bluetoothAdapter
+    fun provideContext(): Context = applicationContext
+    fun provideWatchDataReceiveManager(): WatchDataReceiveManager = watchDataReceiveManager
 }
