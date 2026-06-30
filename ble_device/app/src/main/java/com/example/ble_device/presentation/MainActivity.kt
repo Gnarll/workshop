@@ -2,6 +2,7 @@ package com.example.ble_device.presentation
 
 import android.Manifest
 import android.bluetooth.BluetoothAdapter
+import android.bluetooth.BluetoothDevice
 import android.companion.CompanionDeviceManager
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -17,7 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.ble_device.data.WatchDataReceiveManagerImpl.Companion.REQUEST_CODE_ASSOCIATE
 import com.example.ble_device.di.AppServiceLocator
+import com.example.ble_device.domain.WatchDataReceiveManager
 import com.example.ble_device.presentation.permissions.SystemBroadcastReceiver
 import com.example.ble_device.ui.theme.BledeviceTheme
 
@@ -26,12 +29,15 @@ class MainActivity : ComponentActivity() {
     private lateinit var deviceManager: CompanionDeviceManager
     private lateinit var bluetoothAdapter: BluetoothAdapter
 
+    private lateinit var watchManager: WatchDataReceiveManager
+
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        AppServiceLocator.init(application)
+        AppServiceLocator.init(appContext = application, activity = this)
 
         deviceManager = AppServiceLocator.provideDeviceManager()
         bluetoothAdapter = AppServiceLocator.provideBluetoothAdapter()
+        watchManager = AppServiceLocator.provideWatchDataReceiveManager()
 
         showBluetoothDialog()
 
@@ -98,4 +104,27 @@ class MainActivity : ComponentActivity() {
                 showBluetoothDialog()
             }
         }
+
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?
+    ) {
+        super.onActivityResult(requestCode, resultCode, data)
+
+        if (requestCode == REQUEST_CODE_ASSOCIATE &&
+            resultCode == RESULT_OK
+        ) {
+
+            val device: BluetoothDevice? =
+                data?.getParcelableExtra(
+                    CompanionDeviceManager.EXTRA_DEVICE
+                )
+
+            device?.let {
+
+                watchManager.connect(it)
+            }
+        }
+    }
 }
